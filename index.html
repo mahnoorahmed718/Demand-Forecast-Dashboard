@@ -3,40 +3,45 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Demand Engine — Sales & Inventory Insights</title>
+<title>Explore Inventory Optimisation Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
-  /* ── Design tokens ── */
+  /* ── Design tokens — Explore Brand (always dark) ── */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 222 47% 18%;
-    --primary-foreground: 210 40% 98%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-    --border: 214 32% 91%;
+    --background: 0 0% 6%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 45 100% 51%;
+    --primary-foreground: 0 0% 5%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 60%;
+    --border: 0 0% 18%;
+    --gold: #FFD700;
+    --gold-dim: #B8960C;
+    --gold-glow: rgba(255,215,0,0.12);
   }
   .dark {
-    --background: 222 38% 7%;
-    --foreground: 210 40% 96%;
-    --card: 222 38% 9%;
-    --card-foreground: 210 40% 96%;
-    --popover: 222 38% 9%;
-    --popover-foreground: 210 40% 96%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222 47% 11%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
-    --border: 217 33% 18%;
+    --background: 0 0% 6%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 45 100% 51%;
+    --primary-foreground: 0 0% 5%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 60%;
+    --border: 0 0% 18%;
   }
   body {
     background: hsl(var(--background));
     color: hsl(var(--foreground));
-    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: 'DM Sans', ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   }
 
   /* Component primitives */
@@ -368,9 +373,109 @@ button:disabled { cursor: not-allowed; }
   .card { box-shadow: none !important; border: 1px solid #d1d5db !important; break-inside: avoid; }
 }
 
+/* ── Explore Brand Overrides ── */
+body {
+  background: #0f0f0f;
+  background-image: radial-gradient(ellipse at 10% 0%, rgba(255,215,0,0.04) 0%, transparent 60%);
+}
+.card {
+  background: #181818 !important;
+  border-color: #2a2a2a !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.4) !important;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  border-color: rgba(255,215,0,0.25) !important;
+  box-shadow: 0 4px 20px rgba(255,215,0,0.07) !important;
+}
+.tabs-list {
+  background: #181818;
+  border: 1px solid #2a2a2a;
+  padding: 0.3rem;
+}
+.tab-trigger {
+  color: #888;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.tab-trigger:hover { color: #FFD700; }
+.tab-trigger.active {
+  background: #FFD700 !important;
+  color: #0f0f0f !important;
+  font-weight: 700;
+  box-shadow: 0 0 16px rgba(255,215,0,0.3) !important;
+}
+.btn-primary {
+  background: #FFD700 !important;
+  color: #0f0f0f !important;
+  font-weight: 700;
+}
+.btn-primary:hover:not(:disabled) { background: #e6c200 !important; }
+
+/* Explore logo header area */
+.explore-header-bar {
+  border-bottom: 1px solid #2a2a2a;
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.explore-logo-shield {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+.explore-title {
+  font-family: 'Playfair Display', serif !important;
+  font-size: clamp(22px, 3vw, 32px) !important;
+  font-weight: 800 !important;
+  background: linear-gradient(135deg, #FFD700 0%, #FFF3A0 50%, #FFD700 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1 !important;
+  letter-spacing: -0.02em;
+}
+.explore-subtitle {
+  color: #888 !important;
+  font-size: 13px !important;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Recharts dark overrides */
+.recharts-default-tooltip {
+  background: #1a1a1a !important;
+  border: 1px solid #333 !important;
+  border-radius: 8px !important;
+}
+.recharts-legend-item-text { color: #aaa !important; }
+.recharts-cartesian-axis-tick-value { fill: #9ca3af !important; }
+
+/* Scrollbar */
+::-webkit-scrollbar-thumb { background: #2a2a2a; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,215,0,0.3); }
+
+/* Table header gold accent */
+th { color: #FFD700 !important; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* Input dark */
+.input-base {
+  background: #1e1e1e !important;
+  border-color: #333 !important;
+  color: #e0e0e0 !important;
+}
+.input-base:focus { border-color: rgba(255,215,0,0.5) !important; box-shadow: 0 0 0 2px rgba(255,215,0,0.08) !important; }
+
+/* Footer */
+footer { border-color: #2a2a2a !important; }
+
 </style>
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen dark">
 
 <div id="root"></div>
 
@@ -1741,18 +1846,18 @@ const catLabel = c => CATEGORY_NAMES[c] || c;
 // Theme palette
 // ──────────────────────────────────────────────────────────────────────────
 const PC = {
-  blue: "#2563EB",
-  sky: "#0284C7",
-  amber: "#D97706",
-  green: "#16A34A",
-  red: "#DC2626",
-  purple: "#7C3AED",
-  teal: "#0D9488",
-  indigo: "#4F46E5",
-  orange: "#EA580C",
-  pink: "#DB2777"
+  blue: "#FFD700",
+  sky: "#FFC000",
+  amber: "#F59E0B",
+  green: "#22C55E",
+  red: "#EF4444",
+  purple: "#A78BFA",
+  teal: "#2DD4BF",
+  indigo: "#B8960C",
+  orange: "#FB923C",
+  pink: "#F472B6"
 };
-const CAT_COLORS = ["#0284C7", "#16A34A", "#D97706", "#DC2626", "#7C3AED", "#0D9488", "#EA580C", "#DB2777", "#6366F1", "#14B8A6", "#F59E0B", "#10B981", "#EF4444", "#8B5CF6"];
+const CAT_COLORS = ["#FFD700","#FFC000","#22C55E","#EF4444","#A78BFA","#2DD4BF","#FB923C","#F472B6","#60A5FA","#34D399","#FBBF24","#F87171","#818CF8","#4ADE80"];
 const SEASON_COLORS = {
   "Eid ul Fitr": PC.pink,
   "Eid ul Adha": PC.orange,
@@ -1954,25 +2059,16 @@ function downloadCSV(data, filename) {
   }, 100);
 }
 function useTheme() {
-  const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains("dark"));
-  useEffect(() => {
-    const obs = new MutationObserver(() => setIsDark(document.documentElement.classList.contains("dark")));
-    obs.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"]
-    });
-    return () => obs.disconnect();
-  }, []);
   return {
-    isDark,
-    grid: isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.07)",
-    tick: isDark ? "#9ca3af" : "#4b5563",
-    tooltipBg: isDark ? "#1e2535" : "#ffffff",
-    tooltipText: isDark ? "#e0e0e0" : "#111827",
-    btnBg: isDark ? "rgba(255,255,255,0.1)" : "#F3F4F6",
-    btnColor: isDark ? "#d1d5db" : "#374151",
-    polarGrid: isDark ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.1)",
-    angleTick: isDark ? "#e0e0e0" : "#111827"
+    isDark: true,
+    grid: "rgba(255,255,255,0.08)",
+    tick: "#9ca3af",
+    tooltipBg: "#1a1a1a",
+    tooltipText: "#e0e0e0",
+    btnBg: "rgba(255,255,255,0.1)",
+    btnColor: "#d1d5db",
+    polarGrid: "rgba(255,255,255,0.1)",
+    angleTick: "#e0e0e0"
   };
 }
 
@@ -2329,14 +2425,34 @@ function Header({
     ms: 60 * 60 * 1000
   }];
   return /*#__PURE__*/React.createElement("div", {
-    className: "mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2"
+    className: "mb-4"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "pt-2"
-  }, /*#__PURE__*/React.createElement("h1", {
-    className: "font-bold text-[28px] sm:text-[32px] leading-tight"
-  }, "Demand Engine \u2014 Sales & Inventory Insights"), /*#__PURE__*/React.createElement("p", {
-    className: "text-muted-foreground mt-1.5 text-[14px]"
-  }, "Powering smarter retail decisions through predictive analytics"), /*#__PURE__*/React.createElement("div", {
+    className: "explore-header-bar"
+  }, /*#__PURE__*/React.createElement("svg", {
+    className: "explore-logo-shield",
+    viewBox: "0 0 48 56",
+    fill: "none",
+    xmlns: "http://www.w3.org/2000/svg"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M24 2L4 10v18c0 12 8.5 22.5 20 26 11.5-3.5 20-14 20-26V10L24 2z",
+    fill: "#FFD700"
+  }), /*#__PURE__*/React.createElement("text", {
+    x: "24",
+    y: "38",
+    textAnchor: "middle",
+    fontFamily: "Playfair Display, serif",
+    fontWeight: "800",
+    fontSize: "26",
+    fill: "#0f0f0f"
+  }, "E")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h1", {
+    className: "explore-title"
+  }, "Explore Inventory Optimisation"), /*#__PURE__*/React.createElement("p", {
+    className: "explore-subtitle mt-1"
+  }, "Traditions to Fashion \u00B7 Data-Driven Retail Intelligence"))), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-start justify-between gap-x-4 gap-y-2"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "pt-1"
+  }, /*#__PURE__*/React.createElement("div", {
     className: "flex flex-wrap items-center gap-1.5 mt-2.5"
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-[12px] text-muted-foreground shrink-0"
@@ -2428,7 +2544,7 @@ function Header({
     size: 13
   }) : /*#__PURE__*/React.createElement(I.moon, {
     size: 13
-  }))));
+  })))));
 }
 
 // ──────────────────────────────────────────────────────────────────────────
@@ -2459,6 +2575,156 @@ function KPICard({
 // ──────────────────────────────────────────────────────────────────────────
 // FORECAST OVERVIEW TAB
 // ──────────────────────────────────────────────────────────────────────────
+
+// ──────────────────────────────────────────────────────────────────────────
+// STAR PERFORMERS COMPONENT
+// ──────────────────────────────────────────────────────────────────────────
+const MEDAL = ["🥇","🥈","🥉"];
+const MEDAL_GLOW = ["rgba(255,215,0,0.35)","rgba(192,192,192,0.25)","rgba(205,127,50,0.25)"];
+const MEDAL_COLOR = ["#FFD700","#C0C0C0","#CD7F32"];
+
+function StarPerformers({ data }) {
+  const top5 = (data || []).slice(0, 5);
+  const max = top5[0] ? top5[0].totalActual : 1;
+  const [hovered, setHovered] = React.useState(null);
+
+  return React.createElement("div", {
+    style: {
+      background: "linear-gradient(135deg, #1a1a1a 0%, #141414 100%)",
+      border: "1px solid rgba(255,215,0,0.2)",
+      borderRadius: "0.75rem",
+      padding: "1.25rem 1.5rem",
+      boxShadow: "0 0 32px rgba(255,215,0,0.06)",
+      position: "relative",
+      overflow: "hidden"
+    }
+  },
+    // background shimmer decoration
+    React.createElement("div", {
+      style: {
+        position: "absolute", top: "-40px", right: "-40px",
+        width: "180px", height: "180px",
+        background: "radial-gradient(circle, rgba(255,215,0,0.08) 0%, transparent 70%)",
+        pointerEvents: "none"
+      }
+    }),
+    // Header row
+    React.createElement("div", {
+      style: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1rem" }
+    },
+      React.createElement("div", null,
+        React.createElement("h3", {
+          style: {
+            fontFamily: "'Playfair Display', serif",
+            fontSize: "17px", fontWeight: "800",
+            background: "linear-gradient(135deg, #FFD700, #FFF3A0)",
+            WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
+            margin: 0
+          }
+        }, "⭐ Star Performers"),
+        React.createElement("p", {
+          style: { fontSize: "11px", color: "#666", margin: "2px 0 0", letterSpacing: "0.05em", textTransform: "uppercase" }
+        }, "Top categories by total historical sales")
+      ),
+      React.createElement("div", {
+        style: {
+          background: "rgba(255,215,0,0.1)", border: "1px solid rgba(255,215,0,0.25)",
+          borderRadius: "20px", padding: "3px 12px",
+          fontSize: "11px", color: "#FFD700", fontWeight: "700", letterSpacing: "0.05em"
+        }
+      }, "ALL TIME")
+    ),
+    // Leaderboard rows
+    React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: "10px" } },
+      top5.map((item, i) => {
+        const pct = Math.round((item.totalActual / max) * 100);
+        const growth = item.totalForecast > 0
+          ? Math.round(((item.totalForecast - item.totalActual) / item.totalActual) * 100)
+          : 0;
+        const isHot = growth > 0;
+        const isTop3 = i < 3;
+
+        return React.createElement("div", {
+          key: item.category,
+          onMouseEnter: () => setHovered(i),
+          onMouseLeave: () => setHovered(null),
+          style: {
+            display: "flex", alignItems: "center", gap: "12px",
+            padding: "10px 12px",
+            borderRadius: "10px",
+            background: hovered === i ? "rgba(255,215,0,0.06)" : isTop3 ? "rgba(255,255,255,0.03)" : "transparent",
+            border: isTop3 ? `1px solid ${MEDAL_GLOW[i] ? "rgba(255,215,0,0.1)" : "transparent"}` : "1px solid transparent",
+            transition: "all 0.2s",
+            cursor: "default",
+            boxShadow: hovered === i ? "0 2px 12px rgba(255,215,0,0.08)" : "none"
+          }
+        },
+          // Rank badge
+          React.createElement("div", {
+            style: {
+              width: "32px", height: "32px", flexShrink: 0,
+              borderRadius: "50%",
+              background: isTop3 ? MEDAL_GLOW[i] : "rgba(255,255,255,0.05)",
+              border: `1px solid ${isTop3 ? MEDAL_COLOR[i] + "55" : "#333"}`,
+              display: "flex", alignItems: "center", justifyContent: "center",
+              fontSize: isTop3 ? "16px" : "13px",
+              fontWeight: "700",
+              color: isTop3 ? MEDAL_COLOR[i] : "#666",
+              boxShadow: isTop3 ? `0 0 10px ${MEDAL_COLOR[i]}33` : "none"
+            }
+          }, isTop3 ? MEDAL[i] : `#${i + 1}`),
+
+          // Category name
+          React.createElement("div", { style: { minWidth: "130px", flexShrink: 0 } },
+            React.createElement("div", {
+              style: {
+                fontSize: "13px", fontWeight: "600",
+                color: isTop3 ? MEDAL_COLOR[i] : "#ccc",
+                whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "130px"
+              }
+            }, catLabel(item.category)),
+            React.createElement("div", {
+              style: { fontSize: "11px", color: "#555", marginTop: "1px" }
+            }, item.category)
+          ),
+
+          // Progress bar
+          React.createElement("div", {
+            style: { flex: 1, height: "8px", background: "#222", borderRadius: "4px", overflow: "hidden", minWidth: "60px" }
+          },
+            React.createElement("div", {
+              style: {
+                width: pct + "%", height: "100%",
+                background: isTop3
+                  ? `linear-gradient(90deg, ${MEDAL_COLOR[i]}, ${MEDAL_COLOR[i]}99)`
+                  : "linear-gradient(90deg, #444, #333)",
+                borderRadius: "4px",
+                transition: "width 0.6s ease",
+                boxShadow: isTop3 ? `0 0 8px ${MEDAL_COLOR[i]}66` : "none"
+              }
+            })
+          ),
+
+          // Sales value
+          React.createElement("div", {
+            style: { textAlign: "right", flexShrink: 0, minWidth: "72px" }
+          },
+            React.createElement("div", {
+              style: { fontSize: "13px", fontWeight: "700", color: isTop3 ? MEDAL_COLOR[i] : "#aaa" }
+            }, fmtCompact(item.totalActual)),
+            React.createElement("div", {
+              style: {
+                fontSize: "11px", fontWeight: "600", marginTop: "1px",
+                color: isHot ? "#22c55e" : "#ef4444",
+              }
+            }, isHot ? `▲ ${growth}% forecast` : `▼ ${Math.abs(growth)}% forecast`)
+          )
+        );
+      })
+    )
+  );
+}
+
 function ForecastOverview({
   loading
 }) {
@@ -2534,7 +2800,9 @@ function ForecastOverview({
     value: SUMMARY.forecastHorizon,
     color: PC.indigo,
     loading: loading
-  })), /*#__PURE__*/React.createElement("div", {
+  })), !loading && /*#__PURE__*/React.createElement("div", {
+    style: {marginBottom: "0"}
+  }, /*#__PURE__*/React.createElement(StarPerformers, {data: categoryTotals})), /*#__PURE__*/React.createElement("div", {
     className: "flex flex-wrap items-center gap-3"
   }, /*#__PURE__*/React.createElement("div", {
     className: "w-[260px]"
@@ -4308,7 +4576,7 @@ function App() {
   const [activeTab, setActiveTab] = useState("forecast");
   const [loading, setLoading] = useState(true);
   const [lastRefreshed, setLastRefreshed] = useState(null);
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(true);
   const [toasts, setToasts] = useState([]);
 
   // Determine data source label dynamically
@@ -4390,7 +4658,7 @@ function App() {
     className: "mt-12 pt-6 border-t print:hidden"
   }, /*#__PURE__*/React.createElement("p", {
     className: "text-xs text-muted-foreground"
-  }, "FYP \xB7 FAST School of Management \xB7 Business Analytics \xB7 Powered by Prophet, React & Recharts"))), /*#__PURE__*/React.createElement(ToastContainer, {
+  }, "Explore \u2014 Traditions to Fashion \xB7 Demand Engine powered by Prophet, React & Recharts"))), /*#__PURE__*/React.createElement(ToastContainer, {
     toasts: toasts,
     dismiss: dismissToast
   }));
