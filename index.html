@@ -3,42 +3,33 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Explore Inventory Optimisation Dashboard</title>
+<title>Inventory Optimisation Dashboard | Mahnoor Khan</title>
+<meta name="author" content="Mahnoor Khan" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 
 <style>
-  /* Design tokens. Green = actual sales, ochre = forecast, grey = everything else. */
+  /* Report theme: light canvas, white tiles, blue = actual sales, orange = forecast */
   :root {
-    --background: 160 12% 96%;
-    --foreground: 160 26% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 160 26% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 160 26% 11%;
-    --primary: 162 61% 20%;
-    --primary-foreground: 0 0% 100%;
-    --muted: 156 12% 93%;
-    --muted-foreground: 160 9% 37%;
-    --border: 156 11% 86%;
+    --background: 0 0% 95%; --foreground: 20 3% 14%;
+    --card: 0 0% 100%; --card-foreground: 20 3% 14%;
+    --popover: 0 0% 100%; --popover-foreground: 20 3% 14%;
+    --primary: 209 100% 41%; --primary-foreground: 0 0% 100%;
+    --muted: 30 8% 95%; --muted-foreground: 30 3% 37%;
+    --border: 30 5% 87%;
   }
   :root.dark {
-    --background: 162 20% 8%;
-    --foreground: 150 12% 92%;
-    --card: 162 17% 11%;
-    --card-foreground: 150 12% 92%;
-    --popover: 162 17% 13%;
-    --popover-foreground: 150 12% 92%;
-    --primary: 158 42% 58%;
-    --primary-foreground: 162 40% 8%;
-    --muted: 162 13% 17%;
-    --muted-foreground: 156 8% 65%;
-    --border: 162 12% 21%;
+    --background: 0 0% 9%; --foreground: 0 0% 95%;
+    --card: 0 0% 14%; --card-foreground: 0 0% 95%;
+    --popover: 0 0% 17%; --popover-foreground: 0 0% 95%;
+    --primary: 209 100% 66%; --primary-foreground: 0 0% 8%;
+    --muted: 0 0% 20%; --muted-foreground: 0 0% 70%;
+    --border: 0 0% 25%;
   }
   body {
     background: hsl(var(--background));
     color: hsl(var(--foreground));
-    font-family: 'Source Sans 3', ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: 'Segoe UI', 'Open Sans', ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   }
 
   /* Component primitives */
@@ -371,54 +362,76 @@ button:disabled { cursor: not-allowed; }
   .card { box-shadow: none !important; border: 1px solid #d1d5db !important; break-inside: avoid; }
 }
 
-/* ── Dashboard styling ── */
-body { font-size: 15px; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+/* ── Report layout ── */
+body { font-size: 14px; font-variant-numeric: tabular-nums; }
 .font-mono { font-family: inherit; }
 .uppercase { text-transform: none; letter-spacing: 0; }
-.card { border-radius: 6px; box-shadow: none; }
+:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 1px; }
 
-:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
+.report-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 52px; padding: 0.375rem 1rem; background: hsl(var(--card)); border-bottom: 1px solid hsl(var(--border)); }
+.report-bar h1 { font-size: 16px; font-weight: 600; line-height: 1.3; }
+.report-bar p { font-size: 12px; color: hsl(var(--muted-foreground)); }
+.report-body { display: grid; grid-template-columns: 212px minmax(0, 1fr); min-height: calc(100vh - 53px); }
 
-/* Header */
-.explore-header-bar { display: flex; align-items: center; gap: 0.875rem; }
-.explore-logo-shield { width: 36px; height: 42px; flex-shrink: 0; }
-.explore-logo-shield path { fill: hsl(var(--primary)); }
-.explore-logo-shield text { fill: hsl(var(--primary-foreground)); }
-.explore-title { font-size: clamp(21px, 2.4vw, 27px); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
-.explore-subtitle { color: hsl(var(--muted-foreground)); font-size: 15px; }
+/* Page list */
+.pages { background: hsl(var(--card)); border-right: 1px solid hsl(var(--border)); padding: 0.75rem 0; display: flex; flex-direction: column; }
+.pages-title { font-size: 14px; font-weight: 600; padding: 0.25rem 1rem 0.5rem; }
+.page-link { display: block; width: 100%; text-align: left; padding: 0.5rem 1rem; font-size: 14px; border-left: 3px solid transparent; }
+.page-link:hover { background: hsl(var(--muted)); }
+.page-link.active { border-left-color: hsl(var(--primary)); background: hsl(var(--muted)); font-weight: 600; }
+.page-link:focus-visible { outline-offset: -2px; }
+.byline { margin-top: auto; padding: 1rem 1rem 0.25rem; font-size: 12px; color: hsl(var(--muted-foreground)); line-height: 1.5; }
+.canvas { padding: 0.75rem; }
 
-/* Tabs */
-.tabs-list { display: flex; height: auto; padding: 0; gap: 1.5rem; background: none; border-radius: 0; border-bottom: 1px solid hsl(var(--border)); min-width: max-content; }
-.tab-trigger { padding: 0.625rem 0; font-size: 15px; border-radius: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; white-space: nowrap; }
-.tab-trigger.active { background: none; box-shadow: none; color: hsl(var(--primary)); font-weight: 600; border-bottom-color: hsl(var(--primary)); }
-.tab-trigger:focus-visible { outline-offset: -2px; }
+/* Tiles */
+.card { border-radius: 4px; box-shadow: none; }
+.card h3 { font-size: 14px !important; font-weight: 600 !important; line-height: 1.35; }
+.card h3 + p, .card h3 + .text-sm { font-size: 12px; line-height: 1.4; margin-top: 0; }
+.card > .px-5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+.card > .px-5.pt-5 { padding-top: 0.625rem; padding-bottom: 0.375rem; }
+.card > .pb-5 { padding-bottom: 0.625rem; }
+.canvas .space-y-5 > * + *, .canvas .space-y-4 > * + * { margin-top: 0.5rem; }
+.canvas .space-y-5 .grid, .canvas > div > .grid { gap: 0.5rem; }
+.tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.5rem; }
+.tiles > .card { grid-column: span 12; min-width: 0; }
+.kpis { display: grid; grid-template-columns: 1.25fr repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+.kpis .card { padding: 0.625rem 0.875rem; }
+.kpi-label { font-size: 12px; color: hsl(var(--muted-foreground)); }
+.kpi-value { font-size: 26px; font-weight: 600; line-height: 1.25; }
+@media (min-width: 1000px) { .tiles > .w8 { grid-column: span 8; } .tiles > .w4 { grid-column: span 4; } }
 
-/* Summary figures sit in one panel, divided by rules */
-.kpi-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: hsl(var(--border)); border: 1px solid hsl(var(--border)); border-radius: 6px; overflow: hidden; }
-.kpi-strip .card { border: 0; border-radius: 0; }
-.kpi-strip > :last-child { grid-column: 1 / -1; }
-@media (min-width: 1024px) {
-  .kpi-strip { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.6fr); }
-  .kpi-strip > :last-child { grid-column: auto; }
+.share-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 1.25rem; padding: 0.5rem 0.5rem 0; }
+
+/* Tables and matrix */
+th { font-size: 12px !important; font-weight: 600 !important; }
+thead { background: none !important; }
+thead tr { border-bottom: 1px solid hsl(var(--foreground) / 0.45); }
+tbody tr { border-top: 0; }
+tbody td.px-4 { padding: 0.3125rem 0.75rem; }
+thead th.px-4 { padding: 0.375rem 0.75rem; }
+.card .rounded-md.border { border: 0; border-radius: 0; }
+.matrix { width: 100%; min-width: 720px; font-size: 13px; }
+.matrix th, .matrix td { padding: 0.3125rem 0.75rem; text-align: right; border: 1px solid hsl(var(--card)); }
+.matrix th:first-child, .matrix td:first-child { text-align: left; }
+.matrix th span { display: block; font-weight: 400; color: hsl(var(--muted-foreground)); }
+.matrix td small { font-size: 11px; margin-left: 0.375rem; opacity: 0.85; }
+.key { display: inline-flex; align-items: center; gap: 0.375rem; margin-right: 1rem; font-size: 12px; }
+.key i { width: 10px; height: 10px; border-radius: 50%; }
+
+.recharts-legend-item-text { color: hsl(var(--foreground)) !important; font-size: 12px; }
+
+@media (max-width: 800px) {
+  .report-body { display: block; }
+  .pages { flex-direction: row; overflow-x: auto; padding: 0; border-right: 0; border-bottom: 1px solid hsl(var(--border)); }
+  .pages-title, .byline { display: none; }
+  .page-link { width: auto; white-space: nowrap; border-left: 0; border-bottom: 3px solid transparent; }
+  .page-link.active { background: none; border-bottom-color: hsl(var(--primary)); }
+  .report-bar { flex-wrap: wrap; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpis > :first-child { grid-column: 1 / -1; }
 }
-
-/* Top categories */
-.top-row { display: grid; grid-template-columns: 190px 1fr 64px 128px; align-items: center; gap: 1rem; padding: 0.625rem 0; border-top: 1px solid hsl(var(--border)); }
-.top-track { height: 10px; background: hsl(var(--muted)); border-radius: 2px; overflow: hidden; }
-.top-fill { height: 100%; background: hsl(var(--primary)); }
-@media (max-width: 640px) {
-  .top-row { grid-template-columns: 1fr auto; gap: 0.375rem 1rem; }
-  .top-track { grid-column: 1 / -1; grid-row: 2; }
-  .top-change { grid-column: 1 / -1; text-align: left !important; }
-}
-
-.recharts-legend-item-text { color: hsl(var(--muted-foreground)) !important; }
-
-/* Tables */
-th { color: hsl(var(--muted-foreground)); font-size: 13px !important; font-weight: 600 !important; }
-tbody tr { border-top: 1px solid hsl(var(--border)); }
-tbody td.px-4 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
-
+@media (max-width: 800px) { .byline-mobile { display: block !important; } }
+@media print { .pages, .report-bar button { display: none; } .report-body { display: block; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
 </style>
@@ -1592,38 +1605,6 @@ Date,Category,Type,Actual Sales,Forecasted Sales,Forecast Lower Bound,Forecast U
 2026-04-01,DS,Forecast,,30,21,38,14.547586927509501,0.0
 2026-05-01,DS,Forecast,,84,75,93,14.729414907530293,5.0104098e-15
 2026-06-01,DS,Forecast,,47,38,55,14.917303820218446,6.8427034e-15
-2023-11-01,BAGS,Historical,89.0,89,89,89,6106.7163036,-61.951648
-2023-12-01,BAGS,Historical,1072.0,1072,1072,1072,6195.311981902234,28.167757
-2024-01-01,BAGS,Historical,954.0,954,954,954,6286.860831464406,0.0
-2024-02-01,BAGS,Historical,673.0,673,673,673,6378.409678957024,0.75901416
-2024-03-01,BAGS,Historical,947.0,947,947,947,6464.052167779583,-3.2088936
-2024-04-01,BAGS,Historical,1273.0,1273,1273,1273,6555.6010320280075,-0.6621492
-2024-05-01,BAGS,Historical,892.0,892,892,892,6644.196707030801,0.0
-2024-06-01,BAGS,Historical,1274.0,1274,1274,1274,6735.74555931743,2.3615071
-2024-07-01,BAGS,Historical,1087.0,1087,1087,1087,6824.341250524501,0.0
-2024-08-01,BAGS,Historical,1251.0,1251,1251,1251,6915.890158046149,0.0
-2024-09-01,BAGS,Historical,924.0,924,924,924,7007.439255533765,0.0
-2024-10-01,BAGS,Historical,894.0,894,894,894,7096.03553388167,22.64469
-2024-11-01,BAGS,Historical,1176.0,1176,1176,1176,7187.79092447314,-61.951648
-2024-12-01,BAGS,Historical,1220.0,1220,1220,1220,7285.26182239384,28.167757
-2025-01-01,BAGS,Historical,1127.0,1127,1127,1127,7385.981768968099,0.0
-2025-02-01,BAGS,Historical,709.0,709,709,709,7486.701754553113,0.75901416
-2025-03-01,BAGS,Historical,1793.0,1793,1793,1793,7577.674645553075,-3.90948255
-2025-04-01,BAGS,Historical,834.0,834,834,834,7678.39462760662,0.375788
-2025-05-01,BAGS,Historical,782.0,782,782,782,7775.865577540078,0.0
-2025-06-01,BAGS,Historical,941.0,941,941,941,7876.585555589755,1.702145
-2025-07-01,BAGS,Historical,678.0,678,678,678,7974.056519681696,0.0
-2025-08-01,BAGS,Historical,1070.0,1070,1070,1070,8074.7765159100345,0.0
-2025-09-01,BAGS,Historical,722.0,722,722,722,8175.496512138375,0.0
-2025-10-01,BAGS,Historical,825.0,825,825,825,8272.967476230315,22.64469
-2025-11-01,BAGS,Historical,1232.0,1232,1232,1232,8373.687472458656,-61.951648
-2025-12-01,BAGS,Historical,1236.0,1236,1236,1236,8471.158436550597,28.167757
-2026-01-01,BAGS,Forecast,,1289,1289,1289,8571.878432778934,0.0
-2026-02-01,BAGS,Forecast,,779,779,779,8672.598429007276,0.75901416
-2026-03-01,BAGS,Forecast,,1901,1750,2100,8763.57132882642,-2.471135464829296
-2026-04-01,BAGS,Forecast,,1054,920,1190,8864.291325054759,0.0
-2026-05-01,BAGS,Forecast,,784,784,785,8961.7622891467,1.7585352e-08
-2026-06-01,BAGS,Forecast,,1108,970,1250,9062.482285375041,1.7585638e-08
 
 </script>
 <script id="data-stock" type="text/plain">
@@ -1706,12 +1687,6 @@ DS,March 2026,79,87,February 2026,95.9,High demand - order extra
 DS,April 2026,30,38,March 2026,-25.6,Low demand - order less
 DS,May 2026,84,93,April 2026,108.4,High demand - order extra
 DS,June 2026,47,55,May 2026,16.6,Normal demand
-BAGS,January 2026,1289,1289,December 2025,30.5,High demand - order extra
-BAGS,February 2026,779,779,January 2026,-21.1,Normal demand
-BAGS,March 2026,1901,1901,February 2026,92.5,High demand - order extra
-BAGS,April 2026,1054,1054,March 2026,6.7,Normal demand
-BAGS,May 2026,784,785,April 2026,-20.6,Normal demand
-BAGS,June 2026,1108,1108,May 2026,12.2,Normal demand
 
 </script>
 <script id="data-accuracy" type="text/plain">
@@ -1729,7 +1704,6 @@ SR,54,72.1,41.9
 DP,60,63.6,11.4
 SW,54,57.9,41.7
 DS,60,40.3,17.6
-BAGS,26,987.5,N/A
 
 </script>
 
@@ -1785,8 +1759,7 @@ const CATEGORY_NAMES = {
   SR: "Shirt",
   DP: "Dress Pants",
   SW: "Sweater / Shawl",
-  DS: "Dress Suit",
-  BAGS: "Shopping Bags"
+  DS: "Dress Suit"
 };
 const catLabel = c => CATEGORY_NAMES[c] || c;
 
@@ -1796,31 +1769,32 @@ const catLabel = c => CATEGORY_NAMES[c] || c;
 let IS_DARK = false; // set by App on each render
 const pick = (light, dark) => IS_DARK ? dark : light;
 const PC = {
-  get blue() { return pick("#14523F", "#6BC2A1"); },
-  get sky() { return pick("#14523F", "#6BC2A1"); },      // actual sales
-  get amber() { return pick("#B9770E", "#E3A83F"); },    // forecast
-  get green() { return pick("#1F7A5A", "#5DBB97"); },
-  get red() { return pick("#B03A2E", "#E58074"); },
-  get purple() { return pick("#B9770E", "#E3A83F"); },   // forecast
-  get teal() { return pick("#14523F", "#6BC2A1"); },
-  get indigo() { return pick("#B9770E", "#E3A83F"); },   // forecast range
-  get orange() { return pick("#C65D21", "#EB935E"); },
-  get slate() { return pick("#5F6F69", "#9DADA6"); }
+  get blue() { return pick("#118DFF", "#3FA3FF"); },
+  get sky() { return pick("#118DFF", "#3FA3FF"); },      // actual sales
+  get amber() { return pick("#E66C37", "#F08A5D"); },    // forecast
+  get green() { return pick("#1AAB40", "#3CC463"); },
+  get red() { return pick("#D64554", "#EC6B78"); },
+  get purple() { return pick("#E66C37", "#F08A5D"); },   // forecast
+  get teal() { return pick("#118DFF", "#3FA3FF"); },
+  get indigo() { return pick("#E66C37", "#F08A5D"); },   // forecast range
+  get yellow() { return pick("#D9B300", "#E6C733"); },
+  get orange() { return pick("#E66C37", "#F08A5D"); },
+  get slate() { return pick("#8A8886", "#A19F9D"); }
 };
-const CAT_COLORS = ["#14523F","#B9770E","#7C9FB8","#A5573F","#4E8C76","#6A5A86","#D3A75A","#2F5D7C","#A8BFA6","#8C3F55","#7A7F3A","#C48F86","#4B5A66","#B8C2BE"];
-const CAT_COLORS_DARK = { "#14523F": "#6BC2A1", "#2F5D7C": "#6FA3C7", "#4B5A66": "#8496A5", "#8C3F55": "#C77D93", "#6A5A86": "#A696C4" };
+const CAT_COLORS = ["#118DFF","#12239E","#E66C37","#6B007B","#E044A7","#744EC2","#D9B300","#D64550","#197278","#1AAB40","#15C6F4","#FFA058","#BE5DC9"];
+const CAT_COLORS_DARK = { "#12239E": "#6C7BE8", "#6B007B": "#B45CC4", "#197278": "#3FA9B0", "#744EC2": "#9C7EE0" };
 // One fixed colour per category, so every chart on the page agrees
 const catColor = c => {
   const hex = CAT_COLORS[Math.max(0, ALL_CATEGORIES.indexOf(c)) % CAT_COLORS.length];
   return pick(hex, CAT_COLORS_DARK[hex] || hex);
 };
 const SEASON_COLORS = {
-  get "Eid ul Fitr"() { return pick("#B9770E", "#E3A83F"); },
-  get "Eid ul Adha"() { return pick("#A5573F", "#D98A70"); },
-  get "Ramadan"() { return pick("#6A5A86", "#A696C4"); },
-  get "Wedding Season (Oct-Dec)"() { return pick("#14523F", "#6BC2A1"); },
-  get "Wedding Season (Feb-Mar)"() { return pick("#7FAE9C", "#3F7F69"); },
-  get "Regular"() { return pick("#B3BFBA", "#56665F"); }
+  get "Eid ul Fitr"() { return pick("#118DFF", "#3FA3FF"); },
+  get "Eid ul Adha"() { return pick("#12239E", "#6C7BE8"); },
+  get "Ramadan"() { return pick("#744EC2", "#9C7EE0"); },
+  get "Wedding Season (Oct-Dec)"() { return pick("#E66C37", "#F08A5D"); },
+  get "Wedding Season (Feb-Mar)"() { return pick("#D9B300", "#E6C733"); },
+  get "Regular"() { return pick("#B3B0AD", "#6E6C6A"); }
 };
 
 // ──────────────────────────────────────────────────────────────────────────
@@ -2017,14 +1991,14 @@ function downloadCSV(data, filename) {
 function useTheme() {
   return {
     isDark: IS_DARK,
-    grid: pick("#E3E9E6", "#25332D"),
-    tick: pick("#5B6B65", "#9DADA6"),
-    tooltipBg: pick("#FFFFFF", "#1C2824"),
-    tooltipText: pick("#15241F", "#E7EDEA"),
-    btnBg: pick("#EBEFED", "#25332D"),
-    btnColor: pick("#41504A", "#C3CFC9"),
-    polarGrid: pick("#D6DEDA", "#2C3B35"),
-    angleTick: pick("#15241F", "#E7EDEA")
+    grid: pick("#E1DFDD", "#3B3A39"),
+    tick: pick("#605E5C", "#B3B0AD"),
+    tooltipBg: pick("#FFFFFF", "#2B2B2B"),
+    tooltipText: pick("#252423", "#F3F2F1"),
+    btnBg: "transparent",
+    btnColor: pick("#605E5C", "#C8C6C4"),
+    polarGrid: pick("#E1DFDD", "#3B3A39"),
+    angleTick: pick("#252423", "#F3F2F1")
   };
 }
 
@@ -2380,57 +2354,18 @@ function Header({
     label: "Every 1 hour",
     ms: 60 * 60 * 1000
   }];
-  return /*#__PURE__*/React.createElement("div", {
-    className: "mb-4"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "explore-header-bar"
-  }, /*#__PURE__*/React.createElement("svg", {
-    className: "explore-logo-shield",
-    viewBox: "0 0 48 56",
-    fill: "none",
-    xmlns: "http://www.w3.org/2000/svg"
-  }, /*#__PURE__*/React.createElement("path", {
-    d: "M24 2L4 10v18c0 12 8.5 22.5 20 26 11.5-3.5 20-14 20-26V10L24 2z",
-    fill: "#14523F"
-  }), /*#__PURE__*/React.createElement("text", {
-    x: "24",
-    y: "38",
-    textAnchor: "middle",
-    fontFamily: "Source Sans 3, sans-serif",
-    fontWeight: "700",
-    fontSize: "26",
-    fill: "#FFFFFF"
-  }, "E")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h1", {
-    className: "explore-title"
-  }, "Explore Inventory Optimisation"), /*#__PURE__*/React.createElement("p", {
-    className: "explore-subtitle mt-1"
-  }, "Demand forecasts and stock planning for 14 product categories"))), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap items-start justify-between gap-x-4 gap-y-2"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "pt-1"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap items-center gap-1.5 mt-2.5"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-[12px] text-muted-foreground shrink-0"
-  }, "Data sources:"), dataSources.map(s => /*#__PURE__*/React.createElement("span", {
-    key: s,
-    className: "text-[12px] font-medium rounded px-2 py-0.5",
-    style: {
-      backgroundColor: isDark ? "rgba(255,255,255,0.10)" : "rgb(229, 231, 235)",
-      color: isDark ? "#c8c9cc" : "rgb(75, 85, 99)"
-    }
-  }, s))), lastRefreshed && /*#__PURE__*/React.createElement("p", {
-    className: "text-[12px] text-muted-foreground mt-3"
-  }, "Last refresh: ", lastRefreshed)), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-3 pt-2 print:hidden"
+  return /*#__PURE__*/React.createElement("header", {
+    className: "report-bar"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h1", null, "Inventory Optimisation"), /*#__PURE__*/React.createElement("p", null, "Demand forecasts and stock planning for 13 clothing categories", lastRefreshed ? `. Data: ${dataSources.join(", ")}. Refreshed ${lastRefreshed}` : "")), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2 print:hidden"
   }, /*#__PURE__*/React.createElement("div", {
     className: "relative",
     ref: dropdownRef
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center rounded-[6px] overflow-hidden h-[28px] text-[12px]",
     style: {
-      backgroundColor: isDark ? "rgba(255,255,255,0.10)" : "#F0F1F2",
-      color: isDark ? "#c8c9cc" : "#4b5563"
+      backgroundColor: "transparent",
+      color: isDark ? "#C8C6C4" : "#484644"
     }
   }, /*#__PURE__*/React.createElement("button", {
     onClick: onRefresh,
@@ -2480,8 +2415,8 @@ function Header({
     onClick: () => window.print(),
     className: "flex items-center justify-center w-[28px] h-[28px] rounded-[6px] transition-opacity hover:opacity-75",
     style: {
-      backgroundColor: isDark ? "rgba(255,255,255,0.10)" : "#F0F1F2",
-      color: isDark ? "#c8c9cc" : "#4b5563"
+      backgroundColor: "transparent",
+      color: isDark ? "#C8C6C4" : "#484644"
     },
     "aria-label": "Export as PDF",
     title: "Print / Export PDF"
@@ -2491,8 +2426,8 @@ function Header({
     onClick: () => setIsDark(d => !d),
     className: "flex items-center justify-center w-[28px] h-[28px] rounded-[6px] transition-opacity hover:opacity-75",
     style: {
-      backgroundColor: isDark ? "rgba(255,255,255,0.10)" : "#F0F1F2",
-      color: isDark ? "#c8c9cc" : "#4b5563"
+      backgroundColor: "transparent",
+      color: isDark ? "#C8C6C4" : "#484644"
     },
     "aria-label": "Toggle dark mode",
     title: isDark ? "Switch to light mode" : "Switch to dark mode"
@@ -2500,301 +2435,124 @@ function Header({
     size: 13
   }) : /*#__PURE__*/React.createElement(I.moon, {
     size: 13
-  })))));
+  }))));
 }
 
 // ──────────────────────────────────────────────────────────────────────────
 // KPI Card
 // ──────────────────────────────────────────────────────────────────────────
-function KPICard({
-  title,
-  value,
-  color,
-  loading
-}) {
-  return /*#__PURE__*/React.createElement(Card, null, /*#__PURE__*/React.createElement(CardContent, {
-    className: "p-5 pt-5"
-  }, loading ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Skeleton, {
-    className: "h-4 w-24 mb-3"
-  }), /*#__PURE__*/React.createElement(Skeleton, {
-    className: "h-9 w-16"
-  })) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("p", {
-    className: "text-sm text-muted-foreground mb-1"
-  }, title), /*#__PURE__*/React.createElement("p", {
-    className: "figure text-[28px] font-semibold tracking-tight leading-tight"
-  }, value))));
-}
-
-// ──────────────────────────────────────────────────────────────────────────
-// FORECAST OVERVIEW TAB
-// ──────────────────────────────────────────────────────────────────────────
-
-// ──────────────────────────────────────────────────────────────────────────
-// STAR PERFORMERS COMPONENT
-// ──────────────────────────────────────────────────────────────────────────
-function StarPerformers({ data }) {
+function KPICard({ title, value, note, color, loading }) {
   const h = React.createElement;
-  const top5 = (data || []).slice(0, 5);
-  const max = top5[0] ? top5[0].totalActual : 1;
-  return h(Card, null,
-    h(CardHeader, null,
-      h(CardTitle, null, "Top categories by units sold"),
-      h("p", { className: "text-sm text-muted-foreground mt-0.5" }, "Total since January 2021. The change compares the six-month forecast with the same months last year.")
-    ),
-    h(CardContent, null, top5.map(item => {
-      // Compare the forecast with the same months one year earlier, not with all-time sales
-      const growth = item.samePeriodLastYear > 0
-        ? Math.round(((item.totalForecast - item.samePeriodLastYear) / item.samePeriodLastYear) * 100)
-        : 0;
-      return h("div", { key: item.category, className: "top-row" },
-        h("span", { className: "font-medium" }, catLabel(item.category)),
-        h("div", { className: "top-track" }, h("div", { className: "top-fill", style: { width: `${Math.round(item.totalActual / max * 100)}%` } })),
-        h("span", { className: "font-semibold text-right" }, fmtCompact(item.totalActual)),
-        h("span", { className: "top-change text-sm text-right font-medium", style: { color: growth >= 0 ? PC.green : PC.red } },
-          `${growth >= 0 ? "▲" : "▼"} ${Math.abs(growth)}% vs last year`)
-      );
-    }))
-  );
+  return h(Card, null, h("p", { className: "kpi-label" }, title),
+    loading ? h(Skeleton, { className: "h-9 w-24" }) : h("p", { className: "kpi-value", style: { color } }, value),
+    h("p", { className: "kpi-label" }, note));
 }
 
-function ForecastOverview({
-  loading
-}) {
-  const [selectedCategory, setSelectedCategory] = useState("all");
+// ──────────────────────────────────────────────────────────────────────────
+// FORECAST OVERVIEW PAGE
+// ──────────────────────────────────────────────────────────────────────────
+const FORECAST_DATES = [...new Set(FORECASTS.filter(r => r.type !== "Historical").map(r => r.date))].sort();
+const yearBefore = d => `${Number(d.slice(0, 4)) - 1}${d.slice(4)}`;
+const LAST_YEAR_DATES = new Set(FORECAST_DATES.map(yearBefore));
+const LEGEND = { verticalAlign: "top", align: "left", iconType: "circle", iconSize: 9, wrapperStyle: { fontSize: 12, paddingBottom: 6, paddingLeft: 8 } };
+
+const shortCat = c => c === "SKK" ? "Kids' Kameez" : catLabel(c);
+// Category names on two lines, or slanted on phones, so they never overlap
+function CategoryTick({ x, y, payload, fill, narrow }) {
+  const name = shortCat(payload.value);
+  if (narrow) return React.createElement("text", { x, y: y + 6, fontSize: 11, fill, textAnchor: "end", transform: `rotate(-55 ${x} ${y + 6})` }, name);
+  const i = name.indexOf(" ");
+  const lines = i < 0 ? [name] : [name.slice(0, i), name.slice(i + 1)];
+  return React.createElement("text", { x, y: y + 10, fontSize: 11, fill, textAnchor: "middle" }, lines.map((l, k) => React.createElement("tspan", { key: k, x, dy: k ? 13 : 0 }, l)));
+}
+function ForecastOverview({ loading }) {
+  const h = React.createElement;
   const t = useTheme();
-  const filtered = useMemo(() => {
-    return selectedCategory === "all" ? FORECASTS : FORECASTS.filter(r => r.category === selectedCategory);
-  }, [selectedCategory]);
+  const [selected, setSelected] = useState("all");
+  const narrow = typeof window !== "undefined" && window.innerWidth < 800;
+  const inScope = c => selected === "all" || c === selected;
+
+  // The slicer and the bar chart filter every tile on the page
   const chartData = useMemo(() => {
     const byDate = {};
-    for (const r of filtered) {
-      if (!byDate[r.date]) byDate[r.date] = {
-        date: r.date,
-        actualSales: 0,
-        forecastedSales: 0,
-        forecastLowerBound: 0,
-        forecastUpperBound: 0,
-        hasActual: false
-      };
-      if (r.actualSales !== null) {
-        byDate[r.date].actualSales += r.actualSales;
-        byDate[r.date].hasActual = true;
-      }
-      byDate[r.date].forecastedSales += r.forecastedSales || 0;
-      byDate[r.date].forecastLowerBound += r.forecastLowerBound || 0;
-      byDate[r.date].forecastUpperBound += r.forecastUpperBound || 0;
-    }
-    // Convert hasActual=false rows' actualSales to null so the line breaks at the forecast boundary
-    return Object.values(byDate).map(r => ({
-      ...r,
-      actualSales: r.hasActual ? r.actualSales : null
-    })).sort((a, b) => a.date.localeCompare(b.date));
-  }, [filtered]);
-  const categoryTotals = useMemo(() => {
-    const byCat = {};
-    // Same calendar months as the forecast, one year earlier (e.g. Jan–Jun 2025 for Jan–Jun 2026)
-    const lastYearMonths = new Set(FORECASTS.filter(r => r.type !== "Historical").map(r => `${Number(r.date.slice(0, 4)) - 1}${r.date.slice(4, 7)}`));
     for (const r of FORECASTS) {
-      if (!byCat[r.category]) byCat[r.category] = {
-        category: r.category,
-        totalActual: 0,
-        totalForecast: 0,
-        samePeriodLastYear: 0
-      };
-      if (r.type === "Historical" && lastYearMonths.has(r.date.slice(0, 7))) byCat[r.category].samePeriodLastYear += r.actualSales || 0;
-      if (r.type === "Historical") byCat[r.category].totalActual += r.actualSales || 0;else byCat[r.category].totalForecast += r.forecastedSales || 0;
+      if (!inScope(r.category)) continue;
+      const d = byDate[r.date] || (byDate[r.date] = { date: r.date, actualSales: null, forecastedSales: 0, forecastLowerBound: 0, forecastUpperBound: 0 });
+      if (r.type === "Historical") d.actualSales = (d.actualSales || 0) + (r.actualSales || 0);
+      d.forecastedSales += r.forecastedSales || 0;
+      d.forecastLowerBound += r.forecastLowerBound || 0;
+      d.forecastUpperBound += r.forecastUpperBound || 0;
     }
-    return Object.values(byCat).sort((a, b) => b.totalActual - a.totalActual);
-  }, []);
-  const todayStr = new Date().toISOString().slice(0, 7) + "-01";
-  return /*#__PURE__*/React.createElement("div", {
-    className: "space-y-5"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "kpi-strip"
-  }, /*#__PURE__*/React.createElement(KPICard, {
-    title: "Categories",
-    value: String(SUMMARY.totalCategories),
-    color: PC.blue,
-    loading: loading
-  }), /*#__PURE__*/React.createElement(KPICard, {
-    title: "High demand alerts",
-    value: String(SUMMARY.highDemandAlerts),
-    color: PC.red,
-    loading: loading
-  }), /*#__PURE__*/React.createElement(KPICard, {
-    title: "Low demand alerts",
-    value: String(SUMMARY.lowDemandAlerts),
-    color: PC.amber,
-    loading: loading
-  }), /*#__PURE__*/React.createElement(KPICard, {
-    title: "Normal demand",
-    value: String(SUMMARY.normalDemand),
-    color: PC.green,
-    loading: loading
-  }), /*#__PURE__*/React.createElement(KPICard, {
-    title: "Forecast period",
-    value: SUMMARY.forecastHorizon,
-    color: PC.indigo,
-    loading: loading
-  })), !loading && /*#__PURE__*/React.createElement("div", {
-    style: {marginBottom: "0"}
-  }, /*#__PURE__*/React.createElement(StarPerformers, {data: categoryTotals})), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap items-center gap-3"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "w-[260px]"
-  }, /*#__PURE__*/React.createElement(Select, {
-    value: selectedCategory,
-    onChange: setSelectedCategory
-  }, /*#__PURE__*/React.createElement("option", {
-    value: "all"
-  }, "All Categories (Aggregated)"), ALL_CATEGORIES.map(c => /*#__PURE__*/React.createElement("option", {
-    key: c,
-    value: c
-  }, c, " \u2014 ", catLabel(c))))), /*#__PURE__*/React.createElement("span", {
-    className: "text-sm text-muted-foreground"
-  }, chartData.length, " data points \xB7 ", selectedCategory === "all" ? "Summed across all categories" : `Category: ${selectedCategory}`)), /*#__PURE__*/React.createElement(Card, null, /*#__PURE__*/React.createElement(CardHeader, {
-    className: "flex flex-row items-center justify-between"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(CardTitle, null, "Actual vs Forecasted Sales"), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm text-muted-foreground mt-0.5"
-  }, "Monthly units sold, with the Prophet forecast and its likely range")), !loading && chartData.length > 0 && /*#__PURE__*/React.createElement(DownloadBtn, {
-    data: chartData,
-    filename: `forecast-${selectedCategory}.csv`
-  })), /*#__PURE__*/React.createElement(CardContent, {
-    className: "px-3"
-  }, loading ? /*#__PURE__*/React.createElement(Skeleton, {
-    className: "w-full h-[380px]"
-  }) : /*#__PURE__*/React.createElement(ResponsiveContainer, {
-    width: "100%",
-    height: 380,
-    debounce: 0
-  }, /*#__PURE__*/React.createElement(ComposedChart, {
-    data: chartData
-  }, /*#__PURE__*/React.createElement(CartesianGrid, {
-    strokeDasharray: "3 3",
-    stroke: t.grid
-  }), /*#__PURE__*/React.createElement(XAxis, {
-    dataKey: "date",
-    tickFormatter: fmtMonthYear,
-    tick: {
-      fontSize: 11,
-      fill: t.tick
-    },
-    stroke: "transparent",
-    interval: "preserveStartEnd"
-  }), /*#__PURE__*/React.createElement(YAxis, {
-    tickFormatter: fmtCompact,
-    tick: {
-      fontSize: 11,
-      fill: t.tick
-    },
-    stroke: "transparent",
-    width: 52
-  }), /*#__PURE__*/React.createElement(Tooltip, {
-    content: /*#__PURE__*/React.createElement(CustomTooltip, null),
-    labelFormatter: fmtMonthYear
-  }), /*#__PURE__*/React.createElement(Legend, {
-    wrapperStyle: {
-      paddingTop: 12,
-      fontSize: 13
-    }
-  }), /*#__PURE__*/React.createElement(ReferenceLine, {
-    x: todayStr,
-    stroke: t.tick,
-    strokeDasharray: "6 3",
-    label: {
-      value: "Today",
-      fill: t.tick,
-      fontSize: 11
-    }
-  }), /*#__PURE__*/React.createElement(Area, {
-    type: "monotone",
-    dataKey: r => [r.forecastLowerBound, r.forecastUpperBound],
-    name: "Forecast range",
-    fill: PC.indigo,
-    stroke: "transparent",
-    fillOpacity: 0.16,
-    isAnimationActive: false
-  }), /*#__PURE__*/React.createElement(Line, {
-    type: "monotone",
-    dataKey: "actualSales",
-    name: "Actual Sales",
-    stroke: PC.sky,
-    strokeWidth: 2.5,
-    dot: false,
-    isAnimationActive: false,
-    connectNulls: false
-  }), /*#__PURE__*/React.createElement(Line, {
-    type: "monotone",
-    dataKey: "forecastedSales",
-    name: "Forecast",
-    stroke: PC.amber,
-    strokeDasharray: "8 4",
-    strokeWidth: 2.5,
-    dot: false,
-    isAnimationActive: false
-  }))))), /*#__PURE__*/React.createElement(Card, null, /*#__PURE__*/React.createElement(CardHeader, {
-    className: "flex flex-row items-center justify-between"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(CardTitle, null, "Category Performance Comparison"), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm text-muted-foreground mt-0.5"
-  }, "Total historical sales vs 6-month forecast volume per category")), !loading && /*#__PURE__*/React.createElement(DownloadBtn, {
-    data: categoryTotals,
-    filename: "category-comparison.csv"
-  })), /*#__PURE__*/React.createElement(CardContent, {
-    className: "px-3"
-  }, loading ? /*#__PURE__*/React.createElement(Skeleton, {
-    className: "w-full h-[300px]"
-  }) : /*#__PURE__*/React.createElement(ResponsiveContainer, {
-    width: "100%",
-    height: 300,
-    debounce: 0
-  }, /*#__PURE__*/React.createElement(BarChart, {
-    data: categoryTotals,
-    barGap: 4
-  }, /*#__PURE__*/React.createElement(CartesianGrid, {
-    strokeDasharray: "3 3",
-    stroke: t.grid,
-    vertical: false
-  }), /*#__PURE__*/React.createElement(XAxis, {
-    dataKey: "category",
-    tickFormatter: catLabel,
-    tick: {
-      fontSize: 10,
-      fill: t.tick,
-      fontWeight: 600
-    },
-    stroke: "transparent",
-    interval: 0,
-    angle: -30,
-    textAnchor: "end",
-    height: 56
-  }), /*#__PURE__*/React.createElement(YAxis, {
-    tickFormatter: fmtCompact,
-    tick: {
-      fontSize: 11,
-      fill: t.tick
-    },
-    stroke: "transparent",
-    width: 52
-  }), /*#__PURE__*/React.createElement(Tooltip, {
-    content: /*#__PURE__*/React.createElement(CustomTooltip, null)
-  }), /*#__PURE__*/React.createElement(Legend, {
-    wrapperStyle: {
-      paddingTop: 12,
-      fontSize: 13
-    }
-  }), /*#__PURE__*/React.createElement(Bar, {
-    dataKey: "totalActual",
-    name: "Historical Sales",
-    fill: PC.sky,
-    radius: [4, 4, 0, 0],
-    isAnimationActive: false
-  }), /*#__PURE__*/React.createElement(Bar, {
-    dataKey: "totalForecast",
-    name: "Forecast (6mo)",
-    fill: PC.amber,
-    radius: [4, 4, 0, 0],
-    isAnimationActive: false
-  }))))));
+    return Object.values(byDate).sort((a, b) => a.date.localeCompare(b.date));
+  }, [selected]);
+  const byCategory = useMemo(() => ALL_CATEGORIES.map(category => {
+    const rows = FORECASTS.filter(r => r.category === category);
+    const sum = (list, key) => list.reduce((a, r) => a + (r[key] || 0), 0);
+    return {
+      category,
+      unitsSold: sum(rows, "actualSales"),
+      samePeriodLastYear: sum(rows.filter(r => LAST_YEAR_DATES.has(r.date)), "actualSales"),
+      forecast: sum(rows.filter(r => r.type !== "Historical"), "forecastedSales")
+    };
+  }).sort((a, b) => b.unitsSold - a.unitsSold), []);
+
+  const scoped = byCategory.filter(r => inScope(r.category));
+  const forecast = scoped.reduce((a, r) => a + r.forecast, 0);
+  const lastYear = scoped.reduce((a, r) => a + r.samePeriodLastYear, 0);
+  const change = lastYear ? (forecast / lastYear - 1) * 100 : 0;
+  const lastFullYear = FORECASTS.filter(r => r.type === "Historical").reduce((a, r) => r.date > a ? r.date : a, "").slice(0, 4);
+  const sold = FORECASTS.filter(r => inScope(r.category) && r.date.startsWith(lastFullYear)).reduce((a, r) => a + (r.actualSales || 0), 0);
+  const high = STOCK.filter(r => inScope(r.category) && r.status.startsWith("High")).length;
+  const planned = STOCK.filter(r => inScope(r.category)).length;
+  const span = `${fmtMonthYear(FORECAST_DATES[0])} to ${fmtMonthYear(FORECAST_DATES[FORECAST_DATES.length - 1])}`;
+  const lastSpan = `${fmtMonthYear(yearBefore(FORECAST_DATES[0]))} to ${fmtMonthYear(yearBefore(FORECAST_DATES[FORECAST_DATES.length - 1]))}`;
+  const axis = { fontSize: 11, fill: t.tick };
+  const toggle = d => { const c = d && (d.category || d.payload && d.payload.category); if (c) setSelected(v => v === c ? "all" : c); };
+  const tile = (cls, title, sub, data, filename, body) => h("div", { className: `card ${cls}` },
+    h(CardHeader, { className: "flex flex-row items-center justify-between" },
+      h("div", null, h(CardTitle, null, title), h("p", { className: "text-muted-foreground" }, sub)),
+      !loading && h(DownloadBtn, { data, filename })),
+    h("div", { style: { padding: "0 0.5rem 0.5rem" } }, loading ? h(Skeleton, { className: "w-full h-[260px]" }) : body));
+
+  return h("div", { className: "space-y-5" },
+    h("div", { className: "kpis" },
+      h(Card, null, h("label", { className: "kpi-label", htmlFor: "slicer" }, "Category"),
+        h("select", { id: "slicer", className: "input-base w-full cursor-pointer mt-1", value: selected, onChange: e => setSelected(e.target.value) },
+          h("option", { value: "all" }, "All"),
+          ALL_CATEGORIES.map(c => h("option", { key: c, value: c }, catLabel(c)))),
+        h("p", { className: "kpi-label mt-1" }, "Filters every tile")),
+      h(KPICard, { title: `Units sold in ${lastFullYear}`, value: Math.round(sold).toLocaleString(), note: selected === "all" ? "13 categories" : catLabel(selected), loading }),
+      h(KPICard, { title: "Forecast units", value: Math.round(forecast).toLocaleString(), note: span, loading }),
+      h(KPICard, { title: "Forecast vs last year", value: `${change >= 0 ? "+" : ""}${change.toFixed(1)}%`, note: `Against ${lastSpan}`, color: change >= 0 ? PC.green : PC.red, loading }),
+      h(KPICard, { title: "High-demand months", value: String(high), note: `Out of ${planned} planned`, loading })),
+    h("div", { className: "tiles" },
+      tile("w8", "Actual and forecast units by month", "Shaded area shows the forecast's likely range", chartData, `forecast-${selected}.csv`,
+        h(ResponsiveContainer, { width: "100%", height: 270, debounce: 0 }, h(ComposedChart, { data: chartData, margin: { right: 12 } },
+          h(CartesianGrid, { strokeDasharray: "1 4", stroke: t.tick, strokeOpacity: 0.45, vertical: false }),
+          h(XAxis, { dataKey: "date", tickFormatter: fmtMonthYear, tick: axis, stroke: "transparent", interval: narrow ? 11 : 5 }),
+          h(YAxis, { tickFormatter: fmtCompact, tick: axis, stroke: "transparent", width: 40 }),
+          h(Tooltip, { content: h(CustomTooltip, null), labelFormatter: fmtMonthYear }),
+          h(Legend, { ...LEGEND, iconType: undefined }),
+          h(Area, { type: "linear", dataKey: r => [r.forecastLowerBound, r.forecastUpperBound], name: "Likely range", fill: PC.amber, stroke: "transparent", fillOpacity: 0.18, legendType: "none", isAnimationActive: false }),
+          h(Line, { type: "linear", dataKey: "actualSales", name: "Actual units", legendType: "circle", stroke: PC.sky, strokeWidth: 2.5, dot: false, isAnimationActive: false }),
+          h(Line, { type: "linear", dataKey: "forecastedSales", name: "Forecast units", legendType: "circle", stroke: PC.amber, strokeWidth: 2, strokeDasharray: "5 3", dot: false, isAnimationActive: false })))),
+      tile("w4", "Units sold by category", "Since January 2021. Select a bar to filter the page", byCategory, "units-by-category.csv",
+        h(ResponsiveContainer, { width: "100%", height: 270, debounce: 0 }, h(BarChart, { data: byCategory, layout: "vertical", barCategoryGap: "22%", margin: { right: 40, top: 0, bottom: 0 } },
+          h(XAxis, { type: "number", hide: true }),
+          h(YAxis, { type: "category", dataKey: "category", tickFormatter: shortCat, tick: { ...axis, width: 200 }, stroke: "transparent", width: 118, interval: 0 }),
+          h(Tooltip, { content: h(CustomTooltip, null), labelFormatter: catLabel, cursor: { fill: t.grid, fillOpacity: 0.5 } }),
+          h(Bar, { dataKey: "unitsSold", name: "Units sold", isAnimationActive: false, onClick: toggle, cursor: "pointer" },
+            byCategory.map(r => h(Cell, { key: r.category, fill: PC.sky, fillOpacity: inScope(r.category) ? 1 : 0.3 })),
+            h(LabelList, { dataKey: "unitsSold", position: "right", formatter: fmtCompact, style: axis }))))),
+      tile("", `Forecast for ${span}, compared with the same months last year`, "Select a category to filter the page", byCategory, "forecast-vs-last-year.csv",
+        h(ResponsiveContainer, { width: "100%", height: narrow ? 290 : 220, debounce: 0 }, h(BarChart, { data: byCategory, barGap: 1, barCategoryGap: "24%", margin: { right: 12 } },
+          h(CartesianGrid, { strokeDasharray: "1 4", stroke: t.tick, strokeOpacity: 0.45, vertical: false }),
+          h(XAxis, { dataKey: "category", tick: h(CategoryTick, { fill: t.tick, narrow }), stroke: "transparent", interval: 0, height: narrow ? 84 : 36 }),
+          h(YAxis, { tickFormatter: fmtCompact, tick: axis, stroke: "transparent", width: 40 }),
+          h(Tooltip, { content: h(CustomTooltip, null), labelFormatter: catLabel, cursor: { fill: t.grid, fillOpacity: 0.5 } }),
+          h(Legend, LEGEND),
+          h(Bar, { dataKey: "samePeriodLastYear", name: `Actual, ${lastSpan}`, fill: PC.sky, isAnimationActive: false, onClick: toggle, cursor: "pointer" }, byCategory.map(r => h(Cell, { key: r.category, fillOpacity: inScope(r.category) ? 1 : 0.3 }))),
+          h(Bar, { dataKey: "forecast", name: `Forecast, ${span}`, fill: PC.amber, isAnimationActive: false, onClick: toggle, cursor: "pointer" }, byCategory.map(r => h(Cell, { key: r.category, fillOpacity: inScope(r.category) ? 1 : 0.3 }))))))));
 }
 
 // ──────────────────────────────────────────────────────────────────────────
@@ -2949,8 +2707,9 @@ function StockRecommendations({
       right: 80
     }
   }, /*#__PURE__*/React.createElement(CartesianGrid, {
-    strokeDasharray: "3 3",
-    stroke: t.grid,
+    strokeDasharray: "1 4",
+    stroke: t.tick,
+    strokeOpacity: 0.45,
     horizontal: false
   }), /*#__PURE__*/React.createElement(XAxis, {
     type: "number",
@@ -2980,7 +2739,6 @@ function StockRecommendations({
   }), /*#__PURE__*/React.createElement(Bar, {
     dataKey: "recommendedStock",
     name: "Units to Order",
-    radius: [0, 6, 6, 0],
     isAnimationActive: false,
     maxBarSize: 22
   }, nextMonthData.map((entry, i) => /*#__PURE__*/React.createElement(Cell, {
@@ -3011,14 +2769,15 @@ function StockRecommendations({
     className: "w-full h-[280px]"
   }) : /*#__PURE__*/React.createElement(ResponsiveContainer, {
     width: "100%",
-    height: 280,
+    height: 330,
     debounce: 0
   }, /*#__PURE__*/React.createElement(BarChart, {
     data: stackedData,
     barCategoryGap: "28%"
   }, /*#__PURE__*/React.createElement(CartesianGrid, {
-    strokeDasharray: "3 3",
-    stroke: t.grid,
+    strokeDasharray: "1 4",
+    stroke: t.tick,
+    strokeOpacity: 0.45,
     vertical: false
   }), /*#__PURE__*/React.createElement(XAxis, {
     dataKey: "month",
@@ -3038,18 +2797,12 @@ function StockRecommendations({
     width: 48
   }), /*#__PURE__*/React.createElement(Tooltip, {
     content: /*#__PURE__*/React.createElement(CustomTooltip, null)
-  }), /*#__PURE__*/React.createElement(Legend, {
-    wrapperStyle: {
-      fontSize: 11,
-      paddingTop: 8
-    }
-  }), categories.map((cat, i) => /*#__PURE__*/React.createElement(Bar, {
+  }), /*#__PURE__*/React.createElement(Legend, LEGEND), categories.map((cat, i) => /*#__PURE__*/React.createElement(Bar, {
     key: cat,
     dataKey: cat,
     stackId: "a",
     fill: catColor(cat),
     isAnimationActive: false,
-    radius: i === categories.length - 1 ? [4, 4, 0, 0] : [0, 0, 0, 0]
   })))))), /*#__PURE__*/React.createElement(Card, null, /*#__PURE__*/React.createElement(CardHeader, null, /*#__PURE__*/React.createElement(CardTitle, null, "Demand Share"), /*#__PURE__*/React.createElement("p", {
     className: "text-sm text-muted-foreground mt-0.5"
   }, "6-month forecast by category")), /*#__PURE__*/React.createElement(CardContent, {
@@ -3086,7 +2839,7 @@ function StockRecommendations({
   }, fmtCompact(totalForecast)), /*#__PURE__*/React.createElement("p", {
     className: "text-xs text-muted-foreground"
   }, "units"))), /*#__PURE__*/React.createElement("div", {
-    className: "px-2 mt-1 space-y-1.5 max-h-[140px] overflow-y-auto"
+    className: "share-list"
   }, donutData.map((d, i) => /*#__PURE__*/React.createElement("div", {
     key: d.name,
     className: "flex items-center justify-between text-xs"
@@ -3103,9 +2856,9 @@ function StockRecommendations({
     className: "text-muted-foreground font-mono"
   }, (d.value / totalForecast * 100).toFixed(1), "%")))))))), /*#__PURE__*/React.createElement(Card, null, /*#__PURE__*/React.createElement(CardHeader, {
     className: "flex flex-row items-center justify-between"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(CardTitle, null, "Full Order Schedule"), /*#__PURE__*/React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(CardTitle, null, "Order schedule"), /*#__PURE__*/React.createElement("p", {
     className: "text-sm text-muted-foreground mt-0.5"
-  }, "Month-by-month order guide for all 14 categories")), !loading && data.length > 0 && /*#__PURE__*/React.createElement(DownloadBtn, {
+  }, "Units to order, and how demand compares with that category's monthly average. Green means order more, red means order less")), !loading && data.length > 0 && /*#__PURE__*/React.createElement(DownloadBtn, {
     data: data,
     filename: "full-order-schedule.csv"
   })), /*#__PURE__*/React.createElement(CardContent, null, loading ? /*#__PURE__*/React.createElement("div", {
@@ -3119,63 +2872,20 @@ function StockRecommendations({
     className: "rounded-md border overflow-hidden"
   }, /*#__PURE__*/React.createElement("div", {
     className: "overflow-x-auto"
-  }, /*#__PURE__*/React.createElement("table", {
-    className: "w-full text-sm"
-  }, /*#__PURE__*/React.createElement("thead", {
-    className: "bg-muted/40"
-  }, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
-    className: "text-left px-4 py-2.5 text-xs uppercase tracking-wide font-bold"
-  }, "Category"), /*#__PURE__*/React.createElement("th", {
-    className: "text-left px-4 py-2.5 text-xs uppercase tracking-wide font-bold"
-  }, "Month"), /*#__PURE__*/React.createElement("th", {
-    className: "text-left px-4 py-2.5 text-xs uppercase tracking-wide font-bold"
-  }, "Units to Order"), /*#__PURE__*/React.createElement("th", {
-    className: "text-left px-4 py-2.5 text-xs uppercase tracking-wide font-bold"
-  }, "Order Deadline"), /*#__PURE__*/React.createElement("th", {
-    className: "text-left px-4 py-2.5 text-xs uppercase tracking-wide font-bold"
-  }, "vs Avg Demand"), /*#__PURE__*/React.createElement("th", {
-    className: "text-left px-4 py-2.5 text-xs uppercase tracking-wide font-bold"
-  }, "Action"))), /*#__PURE__*/React.createElement("tbody", null, data.map((row, i) => {
-    const a = action(row.status);
-    const {
-      color,
-      label
-    } = actionStyle(a);
-    return /*#__PURE__*/React.createElement("tr", {
-      key: i,
-      className: i % 2 === 0 ? "" : "bg-muted/20"
-    }, /*#__PURE__*/React.createElement("td", {
-      className: "px-4 py-2.5"
-    }, /*#__PURE__*/React.createElement("div", {
-      className: "font-medium"
-    }, catLabel(row.category)), /*#__PURE__*/React.createElement("div", {
-      className: "text-xs text-muted-foreground"
-    }, row.category)), /*#__PURE__*/React.createElement("td", {
-      className: "px-4 py-2.5 text-muted-foreground"
-    }, shortMonthLabel(row.forecastMonth)), /*#__PURE__*/React.createElement("td", {
-      className: "px-4 py-2.5"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "font-semibold text-base"
-    }, row.recommendedStock.toLocaleString())), /*#__PURE__*/React.createElement("td", {
-      className: "px-4 py-2.5 text-sm text-muted-foreground"
-    }, row.orderBy), /*#__PURE__*/React.createElement("td", {
-      className: "px-4 py-2.5"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "font-bold",
-      style: {
-        color
-      }
-    }, row.vsMonthlyAvgPct > 0 ? "+" : "", row.vsMonthlyAvgPct.toFixed(1), "%")), /*#__PURE__*/React.createElement("td", {
-      className: "px-4 py-2.5"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "px-2 py-0.5 rounded text-xs font-semibold whitespace-nowrap",
-      style: {
-        color,
-        borderColor: color,
-        backgroundColor: `${color}14`
-      }
-    }, label)));
-  }))))))));
+  }, React.createElement("table", { className: "matrix" },
+    React.createElement("thead", null, React.createElement("tr", null,
+      React.createElement("th", null, "Category"),
+      months.map(m => React.createElement("th", { key: m }, shortMonthLabel(m), React.createElement("span", null, "order by ", shortMonthLabel((data.find(r => r.forecastMonth === m) || {}).orderBy)))))),
+    React.createElement("tbody", null, categories.map(c => React.createElement("tr", { key: c },
+      React.createElement("td", null, catLabel(c)),
+      months.map(m => {
+        const row = data.find(r => r.category === c && r.forecastMonth === m);
+        if (!row) return React.createElement("td", { key: m });
+        const a = action(row.status);
+        const { color, label } = actionStyle(a);
+        return React.createElement("td", { key: m, title: `${label}: ${row.vsMonthlyAvgPct > 0 ? "+" : ""}${row.vsMonthlyAvgPct.toFixed(1)}% vs this category's monthly average`, style: a === "hold" ? null : { background: `${color}${Math.abs(row.vsMonthlyAvgPct) >= 75 ? "59" : "2B"}` } },
+          row.recommendedStock.toLocaleString(), React.createElement("small", null, row.vsMonthlyAvgPct > 0 ? "+" : "", Math.round(row.vsMonthlyAvgPct), "%"));
+      }))))))))));
 }
 
 // ──────────────────────────────────────────────────────────────────────────
@@ -3230,7 +2940,7 @@ function SeasonalTrends({
     className: "flex flex-row items-center justify-between"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(CardTitle, null, "Monthly Demand by Season"), /*#__PURE__*/React.createElement("p", {
     className: "text-sm text-muted-foreground mt-0.5"
-  }, "Historical sales Jan 2021 \u2013 Dec 2025 \xB7 ", historicalData.length, " months \xB7 peak seasons colour-coded")), !loading && data.length > 0 && /*#__PURE__*/React.createElement(DownloadBtn, {
+  }, "January 2021 to December 2025. Bars are coloured by season; the pale bar is the model's estimate")), !loading && data.length > 0 && /*#__PURE__*/React.createElement(DownloadBtn, {
     data: historicalData,
     filename: "seasonal-trends.csv"
   })), /*#__PURE__*/React.createElement(CardContent, {
@@ -3245,8 +2955,9 @@ function SeasonalTrends({
     data: historicalData,
     barCategoryGap: "15%"
   }, /*#__PURE__*/React.createElement(CartesianGrid, {
-    strokeDasharray: "3 3",
-    stroke: t.grid,
+    strokeDasharray: "1 4",
+    stroke: t.tick,
+    strokeOpacity: 0.45,
     vertical: false
   }), /*#__PURE__*/React.createElement(XAxis, {
     dataKey: "date",
@@ -3271,16 +2982,10 @@ function SeasonalTrends({
       const d = payload?.[0]?.payload;
       return d ? `${d.month} ${d.year} · ${d.season}` : "";
     }
-  }), /*#__PURE__*/React.createElement(Legend, {
-    wrapperStyle: {
-      paddingTop: 12,
-      fontSize: 13
-    }
-  }), /*#__PURE__*/React.createElement(Bar, {
+  }), /*#__PURE__*/React.createElement(Legend, LEGEND), /*#__PURE__*/React.createElement(Bar, {
     dataKey: "totalActual",
     name: "Actual Demand",
     fill: PC.slate,
-    radius: [4, 4, 0, 0],
     isAnimationActive: false,
     maxBarSize: 18
   }, historicalData.map((entry, i) => /*#__PURE__*/React.createElement(Cell, {
@@ -3288,9 +2993,8 @@ function SeasonalTrends({
     fill: SEASON_COLORS[entry.season] || PC.sky
   }))), /*#__PURE__*/React.createElement(Bar, {
     dataKey: "totalForecast",
-    name: "Prophet In-sample",
-    fill: pick("#DDE5E1", "#2F3F38"),
-    radius: [4, 4, 0, 0],
+    name: "Model estimate",
+    fill: pick("#DAD8D6", "#484644"),
     isAnimationActive: false,
     maxBarSize: 18
   }))), /*#__PURE__*/React.createElement("div", {
@@ -3317,8 +3021,9 @@ function SeasonalTrends({
     data: forecastData,
     barCategoryGap: "25%"
   }, /*#__PURE__*/React.createElement(CartesianGrid, {
-    strokeDasharray: "3 3",
-    stroke: t.grid,
+    strokeDasharray: "1 4",
+    stroke: t.tick,
+    strokeOpacity: 0.45,
     vertical: false
   }), /*#__PURE__*/React.createElement(XAxis, {
     dataKey: "date",
@@ -3346,7 +3051,6 @@ function SeasonalTrends({
   }), /*#__PURE__*/React.createElement(Bar, {
     dataKey: "totalForecast",
     name: "Forecasted Demand",
-    radius: [5, 5, 0, 0],
     isAnimationActive: false,
     maxBarSize: 48
   }, forecastData.map((entry, i) => /*#__PURE__*/React.createElement(Cell, {
@@ -3379,11 +3083,11 @@ function SeasonalTrends({
     y2: "1"
   }, /*#__PURE__*/React.createElement("stop", {
     offset: "5%",
-    stopColor: PC.green,
+    stopColor: PC.sky,
     stopOpacity: 0.35
   }), /*#__PURE__*/React.createElement("stop", {
     offset: "95%",
-    stopColor: PC.green,
+    stopColor: PC.sky,
     stopOpacity: 0.02
   })), /*#__PURE__*/React.createElement("linearGradient", {
     id: "gradForecast",
@@ -3400,8 +3104,9 @@ function SeasonalTrends({
     stopColor: PC.purple,
     stopOpacity: 0.02
   }))), /*#__PURE__*/React.createElement(CartesianGrid, {
-    strokeDasharray: "3 3",
-    stroke: t.grid,
+    strokeDasharray: "1 4",
+    stroke: t.tick,
+    strokeOpacity: 0.45,
     vertical: false
   }), /*#__PURE__*/React.createElement(XAxis, {
     dataKey: "year",
@@ -3421,25 +3126,21 @@ function SeasonalTrends({
     width: 52
   }), /*#__PURE__*/React.createElement(Tooltip, {
     content: /*#__PURE__*/React.createElement(CustomTooltip, null)
-  }), /*#__PURE__*/React.createElement(Legend, {
-    wrapperStyle: {
-      fontSize: 13
-    }
-  }), /*#__PURE__*/React.createElement(Area, {
-    type: "monotone",
+  }), /*#__PURE__*/React.createElement(Legend, LEGEND), /*#__PURE__*/React.createElement(Area, {
+    type: "linear",
     dataKey: "totalActual",
     name: "Actual",
-    stroke: PC.green,
+    stroke: PC.sky,
     strokeWidth: 2.5,
     fill: "url(#gradActual)",
     isAnimationActive: false,
     dot: {
-      fill: PC.green,
+      fill: PC.sky,
       r: 5,
       strokeWidth: 0
     }
   }), /*#__PURE__*/React.createElement(Area, {
-    type: "monotone",
+    type: "linear",
     dataKey: "totalForecast",
     name: "Forecast",
     stroke: PC.purple,
@@ -3465,8 +3166,9 @@ function SeasonalTrends({
   }, /*#__PURE__*/React.createElement(LineChart, {
     data: monthAvg
   }, /*#__PURE__*/React.createElement(CartesianGrid, {
-    strokeDasharray: "3 3",
-    stroke: t.grid,
+    strokeDasharray: "1 4",
+    stroke: t.tick,
+    strokeOpacity: 0.45,
     vertical: false
   }), /*#__PURE__*/React.createElement(XAxis, {
     dataKey: "month",
@@ -3486,7 +3188,7 @@ function SeasonalTrends({
   }), /*#__PURE__*/React.createElement(Tooltip, {
     content: /*#__PURE__*/React.createElement(CustomTooltip, null)
   }), /*#__PURE__*/React.createElement(Line, {
-    type: "monotone",
+    type: "linear",
     dataKey: "avgDemand",
     name: "Avg Demand",
     stroke: PC.teal,
@@ -3505,7 +3207,7 @@ function SeasonalTrends({
 // ──────────────────────────────────────────────────────────────────────────
 function mapeColor(mape) {
   if (mape <= 10) return PC.green;
-  if (mape <= 20) return PC.amber;
+  if (mape <= 20) return PC.yellow;
   if (mape <= 30) return PC.orange;
   return PC.red;
 }
@@ -3552,8 +3254,9 @@ function ModelAccuracy({
     layout: "vertical",
     barCategoryGap: "18%"
   }, /*#__PURE__*/React.createElement(CartesianGrid, {
-    strokeDasharray: "3 3",
-    stroke: t.grid,
+    strokeDasharray: "1 4",
+    stroke: t.tick,
+    strokeOpacity: 0.45,
     horizontal: false
   }), /*#__PURE__*/React.createElement(XAxis, {
     type: "number",
@@ -3582,7 +3285,6 @@ function ModelAccuracy({
   }), /*#__PURE__*/React.createElement(Bar, {
     dataKey: "mape",
     name: "MAPE %",
-    radius: [0, 4, 4, 0],
     isAnimationActive: false,
     maxBarSize: 28
   }, chartData.map((entry, i) => /*#__PURE__*/React.createElement(Cell, {
@@ -3640,15 +3342,11 @@ function ModelAccuracy({
     content: /*#__PURE__*/React.createElement(CustomTooltip, {
       valueFormatter: v => `${v.toFixed(1)}%`
     })
-  }), /*#__PURE__*/React.createElement(Legend, {
-    wrapperStyle: {
-      fontSize: 13
-    }
-  })))))), /*#__PURE__*/React.createElement(Card, null, /*#__PURE__*/React.createElement(CardHeader, {
+  }), /*#__PURE__*/React.createElement(Legend, LEGEND)))))), /*#__PURE__*/React.createElement(Card, null, /*#__PURE__*/React.createElement(CardHeader, {
     className: "flex flex-row items-center justify-between"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(CardTitle, null, "Prophet Model Detail"), /*#__PURE__*/React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(CardTitle, null, "Model detail"), /*#__PURE__*/React.createElement("p", {
     className: "text-sm text-muted-foreground mt-0.5"
-  }, "Full accuracy breakdown with progress bars")), !loading && data.length > 0 && /*#__PURE__*/React.createElement(DownloadBtn, {
+  }, "Error is measured on the same months the model learned from, so expect larger errors on new months")), !loading && data.length > 0 && /*#__PURE__*/React.createElement(DownloadBtn, {
     data: data,
     filename: "model-accuracy.csv"
   })), /*#__PURE__*/React.createElement(CardContent, null, loading ? /*#__PURE__*/React.createElement("div", {
@@ -4007,7 +3705,7 @@ function POSIntegration({
       status: success ? "success" : "error",
       rowsProcessed: success ? rowsProcessed : null,
       triggeredBy: "manual",
-      message: success ? `Fetched ${rowsProcessed} orders, retrained Prophet on 14 categories` : "Network error contacting api.shopify.com"
+      message: success ? `Fetched ${rowsProcessed} orders, retrained Prophet on 13 categories` : "Network error contacting api.shopify.com"
     };
     const newLogs = [newLog, ...logs].slice(0, 30);
     setLogs(newLogs);
@@ -4307,7 +4005,7 @@ function POSIntegration({
   }, {
     n: 2,
     t: "Transform",
-    d: "Map line items to your 14 product categories, aggregate by month"
+    d: "Map line items to your 13 product categories, aggregate by month"
   }, {
     n: 3,
     t: "Forecast",
@@ -4446,38 +4144,19 @@ function App() {
   const dismissToast = useCallback(id => setToasts(ts => ts.filter(t => t.id !== id)), []);
   return /*#__PURE__*/React.createElement("div", {
     className: "min-h-screen"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6"
-  }, /*#__PURE__*/React.createElement(Header, {
-    lastRefreshed: lastRefreshed,
-    loading: loading,
-    onRefresh: handleRefresh,
-    isDark: isDark,
-    setIsDark: setIsDark,
-    dataSources: dataSources
-  }), /*#__PURE__*/React.createElement("div", {
-    className: "print:hidden mb-4 overflow-x-auto"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "tabs-list"
-  }, TABS.map(t => /*#__PURE__*/React.createElement("button", {
-    key: t.key,
-    onClick: () => setActiveTab(t.key),
-    className: `tab-trigger ${activeTab === t.key ? "active" : ""}`
-  }, t.label)))), /*#__PURE__*/React.createElement("div", null, activeTab === "forecast" && /*#__PURE__*/React.createElement(ForecastOverview, {
-    loading: loading
-  }), activeTab === "stock" && /*#__PURE__*/React.createElement(StockRecommendations, {
-    loading: loading
-  }), activeTab === "seasonal" && /*#__PURE__*/React.createElement(SeasonalTrends, {
-    loading: loading
-  }), activeTab === "accuracy" && /*#__PURE__*/React.createElement(ModelAccuracy, {
-    loading: loading
-  }), activeTab === "pos" && /*#__PURE__*/React.createElement(POSIntegration, {
-    pushToast: pushToast
-  })), /*#__PURE__*/React.createElement("footer", {
-    className: "mt-12 pt-6 border-t print:hidden"
-  }, /*#__PURE__*/React.createElement("p", {
-    className: "text-xs text-muted-foreground"
-  }, "Explore, Traditions to Fashion. Forecasts made with Prophet; dashboard built with React and Recharts."))), /*#__PURE__*/React.createElement(ToastContainer, {
+  }, React.createElement(Header, { lastRefreshed, loading, onRefresh: handleRefresh, isDark, setIsDark, dataSources }),
+  React.createElement("div", { className: "report-body" },
+    React.createElement("nav", { className: "pages", "aria-label": "Report pages" },
+      React.createElement("p", { className: "pages-title" }, "Pages"),
+      TABS.map(t => React.createElement("button", { key: t.key, onClick: () => setActiveTab(t.key), className: `page-link ${activeTab === t.key ? "active" : ""}`, "aria-current": activeTab === t.key ? "page" : undefined }, t.label)),
+      React.createElement("p", { className: "byline" }, "By Mahnoor Khan", React.createElement("br"), "Forecasts made with Prophet in Python")),
+    React.createElement("main", { className: "canvas" },
+      activeTab === "forecast" && React.createElement(ForecastOverview, { loading }),
+      activeTab === "stock" && React.createElement(StockRecommendations, { loading }),
+      activeTab === "seasonal" && React.createElement(SeasonalTrends, { loading }),
+      activeTab === "accuracy" && React.createElement(ModelAccuracy, { loading }),
+      activeTab === "pos" && React.createElement(POSIntegration, { pushToast }),
+      React.createElement("p", { className: "byline byline-mobile", style: { display: "none" } }, "By Mahnoor Khan"))), /*#__PURE__*/React.createElement(ToastContainer, {
     toasts: toasts,
     dismiss: dismissToast
   }));
