@@ -2624,7 +2624,7 @@ function StarPerformers({ data }) {
         }, "⭐ Star Performers"),
         React.createElement("p", {
           style: { fontSize: "11px", color: "#666", margin: "2px 0 0", letterSpacing: "0.05em", textTransform: "uppercase" }
-        }, "Top categories by total historical sales")
+        }, "Top categories by total historical sales · 6-month forecast vs same months last year")
       ),
       React.createElement("div", {
         style: {
@@ -2638,8 +2638,9 @@ function StarPerformers({ data }) {
     React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: "10px" } },
       top5.map((item, i) => {
         const pct = Math.round((item.totalActual / max) * 100);
-        const growth = item.totalForecast > 0
-          ? Math.round(((item.totalForecast - item.totalActual) / item.totalActual) * 100)
+        // Compare the forecast with the same months one year earlier, not with all-time sales
+        const growth = item.samePeriodLastYear > 0
+          ? Math.round(((item.totalForecast - item.samePeriodLastYear) / item.samePeriodLastYear) * 100)
           : 0;
         const isHot = growth > 0;
         const isTop3 = i < 3;
@@ -2717,7 +2718,7 @@ function StarPerformers({ data }) {
                 fontSize: "11px", fontWeight: "600", marginTop: "1px",
                 color: isHot ? "#22c55e" : "#ef4444",
               }
-            }, isHot ? `▲ ${growth}% forecast` : `▼ ${Math.abs(growth)}% forecast`)
+            }, isHot ? `▲ ${growth}% vs last year` : `▼ ${Math.abs(growth)}% vs last year`)
           )
         );
       })
@@ -2760,12 +2761,16 @@ function ForecastOverview({
   }, [filtered]);
   const categoryTotals = useMemo(() => {
     const byCat = {};
+    // Same calendar months as the forecast, one year earlier (e.g. Jan–Jun 2025 for Jan–Jun 2026)
+    const lastYearMonths = new Set(FORECASTS.filter(r => r.type !== "Historical").map(r => `${Number(r.date.slice(0, 4)) - 1}${r.date.slice(4, 7)}`));
     for (const r of FORECASTS) {
       if (!byCat[r.category]) byCat[r.category] = {
         category: r.category,
         totalActual: 0,
-        totalForecast: 0
+        totalForecast: 0,
+        samePeriodLastYear: 0
       };
+      if (r.type === "Historical" && lastYearMonths.has(r.date.slice(0, 7))) byCat[r.category].samePeriodLastYear += r.actualSales || 0;
       if (r.type === "Historical") byCat[r.category].totalActual += r.actualSales || 0;else byCat[r.category].totalForecast += r.forecastedSales || 0;
     }
     return Object.values(byCat).sort((a, b) => b.totalActual - a.totalActual);
@@ -3373,7 +3378,8 @@ function SeasonalTrends({
   const forecastData = useMemo(() => data.filter(r => r.totalActual === 0), [data]);
   const yearlyTrend = useMemo(() => {
     const byYear = {};
-    for (const r of FORECASTS) {
+    // Years with actual sales only: a part-year forecast would look like a collapse in demand
+    for (const r of FORECASTS.filter(r => r.type === "Historical")) {
       const y = new Date(r.date).getFullYear();
       if (!byYear[y]) byYear[y] = {
         year: y,
@@ -3412,7 +3418,7 @@ function SeasonalTrends({
     className: "flex flex-row items-center justify-between"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(CardTitle, null, "Monthly Demand by Season"), /*#__PURE__*/React.createElement("p", {
     className: "text-sm text-muted-foreground mt-0.5"
-  }, "Historical sales Jan 2021 \u2013 Apr 2025 \xB7 ", historicalData.length, " months \xB7 peak seasons colour-coded")), !loading && data.length > 0 && /*#__PURE__*/React.createElement(DownloadBtn, {
+  }, "Historical sales Jan 2021 \u2013 Dec 2025 \xB7 ", historicalData.length, " months \xB7 peak seasons colour-coded")), !loading && data.length > 0 && /*#__PURE__*/React.createElement(DownloadBtn, {
     data: historicalData,
     filename: "seasonal-trends.csv"
   })), /*#__PURE__*/React.createElement(CardContent, {
